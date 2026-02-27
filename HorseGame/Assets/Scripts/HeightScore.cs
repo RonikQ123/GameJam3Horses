@@ -6,10 +6,11 @@ public class HeightScore : MonoBehaviour
     [Header("References")]
     public Transform player;
     public TextMeshProUGUI scoreText;
-    public TextMeshProUGUI bestText; 
+    public TextMeshProUGUI bestText;
 
     [Header("Scoring")]
-    public float unitsToPoints = 10f; 
+    public float unitsToPoints = 10f;
+    public int CurrentScore { get; private set; }   
 
     private float startY;
     private float maxY;
@@ -27,12 +28,12 @@ public class HeightScore : MonoBehaviour
 
     void Update()
     {
-        
         if (player.position.y > maxY)
         {
             maxY = player.position.y;
 
             int score = Mathf.Max(0, Mathf.FloorToInt((maxY - startY) * unitsToPoints));
+            CurrentScore = score; 
             UpdateUI(score);
 
             if (score > bestScore)

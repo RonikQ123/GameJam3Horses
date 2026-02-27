@@ -5,10 +5,18 @@ public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 8f;
     public float jumpForce = 12f;
+
+    [Header("Ground Check")]
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.12f;
+    public LayerMask groundLayer;
+
     private Rigidbody2D rb;
     private InputSystem_Actions controls;
     private Vector2 moveInput;
+
     private bool isGrounded;
+    private bool jumpHeldLastFrame;
 
     void Awake()
     {
@@ -16,24 +24,19 @@ public class PlayerMovement : MonoBehaviour
         controls = new InputSystem_Actions();
     }
 
-    void OnEnable()
-    {
-        controls.Enable();
-    }
-
-    void OnDisable()
-    {
-        controls.Disable();
-    }
+    void OnEnable() => controls.Enable();
+    void OnDisable() => controls.Disable();
 
     void Update()
     {
         moveInput = controls.Player.Move.ReadValue<Vector2>();
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        bool jumpHeld = moveInput.y > 0.5f;
+        bool jumpPressedThisFrame = jumpHeld && !jumpHeldLastFrame;
+        jumpHeldLastFrame = jumpHeld;
 
-        if (moveInput.y > 0.5f && isGrounded)
-        {
+        if (jumpPressedThisFrame && isGrounded)
             Jump();
-        }
     }
 
     void FixedUpdate()
@@ -44,14 +47,10 @@ public class PlayerMovement : MonoBehaviour
     void Jump()
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-        isGrounded = false;
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
+    void OnDrawGizmosSelected()
     {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = true;
-        }
+        if (groundCheck == null) return;
+        Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
 }
