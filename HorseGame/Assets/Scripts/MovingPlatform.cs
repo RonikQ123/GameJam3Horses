@@ -68,25 +68,22 @@ public class MovingPlatform : MonoBehaviour
         }
     }
 
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!collision.collider.CompareTag("Player")) return;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y > 0.5f)
+            {
+                collision.transform.SetParent(transform);
+                return;
+            }
+        }
+    }
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.collider.CompareTag("Player"))
             collision.transform.SetParent(null);
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        float minX = transform.position.x - moveDistance;
-        float maxX = transform.position.x + moveDistance;
-
-        minX = Mathf.Max(minX, globalMinX);
-        maxX = Mathf.Min(maxX, globalMaxX);
-
-        Vector3 a = new Vector3(minX, transform.position.y, 0);
-        Vector3 b = new Vector3(maxX, transform.position.y, 0);
-
-        Gizmos.DrawLine(a, b);
-        Gizmos.DrawSphere(a, 0.12f);
-        Gizmos.DrawSphere(b, 0.12f);
     }
 }
