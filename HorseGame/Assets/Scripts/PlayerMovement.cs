@@ -17,6 +17,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isGrounded;
     private bool jumpHeldLastFrame;
+    public AudioSource audioSource;
+    public AudioClip jumpClip;
+    public AudioClip boostClip;
     [SerializeField] private Animator animator;
 
     void Awake()
@@ -24,6 +27,8 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         controls = new InputSystem_Actions();
         if (animator == null) animator = GetComponent<Animator>();
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
     }
 
     void OnEnable() => controls.Enable();
@@ -60,11 +65,15 @@ public class PlayerMovement : MonoBehaviour
     void Jump()
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        if (audioSource && jumpClip)
+            audioSource.PlayOneShot(jumpClip);
     }
 
     public void Boost(float boostVelocity)
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, boostVelocity);
+        if (audioSource && boostClip)
+            audioSource.PlayOneShot(boostClip);
     }
 
     void OnDrawGizmosSelected()
