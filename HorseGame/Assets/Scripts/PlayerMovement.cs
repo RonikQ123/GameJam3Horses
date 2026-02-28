@@ -17,11 +17,13 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isGrounded;
     private bool jumpHeldLastFrame;
+    [SerializeField] private Animator animator;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         controls = new InputSystem_Actions();
+        if (animator == null) animator = GetComponent<Animator>();
     }
 
     void OnEnable() => controls.Enable();
@@ -37,6 +39,17 @@ public class PlayerMovement : MonoBehaviour
 
         if (jumpPressedThisFrame && isGrounded)
             Jump();
+
+        float x = moveInput.x;
+
+        if (animator != null)
+        {
+            bool moving = Mathf.Abs(x) > 0.1f;
+            animator.SetBool("isMoving", moving);
+
+            if (x > 0.1f) animator.SetFloat("moveX", 1f);
+            else if (x < -0.1f) animator.SetFloat("moveX", -1f);
+        }
     }
 
     void FixedUpdate()
@@ -48,6 +61,12 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
     }
+
+    public void Boost(float boostVelocity)
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, boostVelocity);
+    }
+
     void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;

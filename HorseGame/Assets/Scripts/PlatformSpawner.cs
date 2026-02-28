@@ -40,6 +40,11 @@ public class PlatformSpawner : MonoBehaviour
     public int previewCount = 30;
     public int previewSeed = 12345;
 
+    [Header("Powerups")]
+    public GameObject jumpBoostPrefab;
+    [Range(0f, 1f)] public float boostSpawnChance = 0.15f;
+    public Vector2 boostLocalOffset = new Vector2(0f, 0.6f);
+
     private float startY;
     private float nextSpawnY;
     private Vector2 lastSpawnPos;
@@ -166,6 +171,12 @@ public class PlatformSpawner : MonoBehaviour
         GameObject prefab = spawnMoving ? movingPlatformPrefab : staticPlatformPrefab;
         GameObject platform = Instantiate(prefab, new Vector3(pos.x, pos.y, 0f), Quaternion.identity, platformsParent);
 
+        if (!spawnMoving && jumpBoostPrefab != null && Random.value < boostSpawnChance)
+        {
+            Vector3 boostPos = platform.transform.position + (Vector3)boostLocalOffset;
+            Instantiate(jumpBoostPrefab, boostPos, Quaternion.identity, platform.transform);
+        }
+
         if (spawnMoving)
         {
             MovingPlatform mp = platform.GetComponent<MovingPlatform>();
@@ -193,54 +204,6 @@ public class PlatformSpawner : MonoBehaviour
             Transform child = platformsParent.GetChild(i);
             if (child.position.y < killY)
                 Destroy(child.gameObject);
-        }
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        if (hasLast)
-        {
-            Gizmos.DrawWireSphere(lastSpawnPos, overlapRadius);
-        }
-    }
-
-    void OnDrawGizmos()
-    {
-        if (!Application.isPlaying)
-        {
-            Random.InitState(previewSeed);
-
-            if (player == null || levelBounds == null) return;
-
-            float leftX = levelBounds.LeftX + edgePadding;
-            float rightX = levelBounds.RightX - edgePadding;
-            if (rightX <= leftX) return;
-
-            float previewY = player.position.y + spawnStartHeight;
-            Vector2 previewLast = new Vector2(player.position.x, previewY);
-
-            for (int i = 0; i < previewCount; i++)
-            {
-                float gap = Random.Range(minGapY, maxGapY);
-                previewY += gap;
-
-                float x;
-                int safety = 0;
-                do
-                {
-                    x = previewLast.x + Random.Range(-maxDeltaX, maxDeltaX);
-                    x = Mathf.Clamp(x, leftX, rightX);
-                    safety++;
-                }
-                while (Mathf.Abs(x - previewLast.x) < minDeltaX && safety < 10);
-
-                Vector2 pos = new Vector2(x, previewY);
-
-                Gizmos.color = Color.cyan;
-                Gizmos.DrawSphere(pos, 0.2f);
-
-                previewLast = pos;
-            }
         }
     }
 }
