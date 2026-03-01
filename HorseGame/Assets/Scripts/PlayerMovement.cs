@@ -5,12 +5,9 @@ public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 8f;
     public float jumpForce = 12f;
-
-    [Header("Ground Check")]
     public Transform groundCheck;
     public float groundCheckRadius = 0.12f;
     public LayerMask groundLayer;
-
     private Rigidbody2D rb;
     private InputSystem_Actions controls;
     private Vector2 moveInput;
@@ -20,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip jumpClip;
     public AudioClip boostClip;
+
     [SerializeField] private Animator animator;
 
     void Awake()
@@ -30,10 +28,8 @@ public class PlayerMovement : MonoBehaviour
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
     }
-
     void OnEnable() => controls.Enable();
     void OnDisable() => controls.Disable();
-
     void Update()
     {
         moveInput = controls.Player.Move.ReadValue<Vector2>();
@@ -56,26 +52,22 @@ public class PlayerMovement : MonoBehaviour
             else if (x < -0.1f) animator.SetFloat("moveX", -1f);
         }
     }
-
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
     }
-
     void Jump()
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         if (audioSource && jumpClip)
             audioSource.PlayOneShot(jumpClip);
     }
-
     public void Boost(float boostVelocity)
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, boostVelocity);
         if (audioSource && boostClip)
             audioSource.PlayOneShot(boostClip);
     }
-
     void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;

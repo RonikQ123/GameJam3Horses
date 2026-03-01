@@ -6,7 +6,6 @@ public class FallBelowCamera : MonoBehaviour
     public Transform player;
     public Camera mainCamera;
     public float bufferBelowTopReached = 10f;
-
     private float highestCameraY;
 
     void Start()

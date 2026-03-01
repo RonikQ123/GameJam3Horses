@@ -3,14 +3,9 @@ using UnityEngine;
 public class MovingPlatform : MonoBehaviour
 {
     public float speed = 2f;
-
-    [Header("How far it tries to move left/right from its start")]
     public float moveDistance = 4f;
-
-    [Header("Global bounds (set by LevelBounds or spawner)")]
     public float globalMinX = -8.5f;
     public float globalMaxX = 8.5f;
-
     private Rigidbody2D rb;
     private float direction = 1f;
     private float startX;
@@ -27,7 +22,6 @@ public class MovingPlatform : MonoBehaviour
             globalMaxX = bounds.RightX;
         }
     }
-
     void FixedUpdate()
     {
         float minX = startX - moveDistance;
@@ -52,7 +46,6 @@ public class MovingPlatform : MonoBehaviour
 
         rb.MovePosition(pos);
     }
-
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (!collision.collider.CompareTag("Player")) return;
@@ -67,7 +60,6 @@ public class MovingPlatform : MonoBehaviour
             }
         }
     }
-
     void OnCollisionStay2D(Collision2D collision)
     {
         if (!collision.collider.CompareTag("Player")) return;

@@ -5,22 +5,14 @@ public class BackgroundCycling : MonoBehaviour
 {
     public Transform player;
     public Camera mainCamera;
-
-    [Header("Background Prefabs (same order as thresholds)")]
     public GameObject[] backgroundPrefabs;
     public int[] startScores;
-
-    [Header("Score Conversion")]
     public float unitsToPoints = 10f;
-
-    [Header("Chunk Settings")]
     public float chunkHeight = 8f;
     public int spawnAheadChunks = 2;
     public float despawnBelowDistance = 20f;
-
     private float startY;
     private int highestChunkSpawned = -1;
-
     private List<GameObject> spawnedChunks = new List<GameObject>();
 
     void Start()
@@ -53,7 +45,6 @@ public class BackgroundCycling : MonoBehaviour
 
         DespawnBelow();
     }
-
     void SpawnChunk(int chunkIndex)
     {
         float chunkWorldY = startY + chunkIndex * chunkHeight;

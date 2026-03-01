@@ -3,7 +3,6 @@ using UnityEngine;
 public class JumpPowerBoost : MonoBehaviour
 {
     public float boostVelocity = 16f;
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
@@ -13,7 +12,6 @@ public class JumpPowerBoost : MonoBehaviour
         {
             pm.Boost(boostVelocity);
         }
-
         Destroy(gameObject);
     }
 }

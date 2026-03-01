@@ -3,19 +3,14 @@ using TMPro;
 
 public class HeightScore : MonoBehaviour
 {
-    [Header("References")]
     public Transform player;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI bestText;
-
-    [Header("Scoring")]
     public float unitsToPoints = 10f;
     public int CurrentScore { get; private set; }   
-
     private float startY;
     private float maxY;
     private int bestScore;
-
     void Start()
     {
         startY = player.position.y;
@@ -25,7 +20,6 @@ public class HeightScore : MonoBehaviour
         UpdateUI(0);
         UpdateBestUI(bestScore);
     }
-
     void Update()
     {
         if (player.position.y > maxY)
@@ -44,7 +38,6 @@ public class HeightScore : MonoBehaviour
             }
         }
     }
-
     public void AddBonus(int amount)
     {
         int currentScore = Mathf.Max(0, Mathf.FloorToInt((maxY - startY) * unitsToPoints));
@@ -59,14 +52,11 @@ public class HeightScore : MonoBehaviour
             UpdateBestUI(bestScore);
         }
     }
-
-
     private void UpdateUI(int score)
     {
         if (scoreText != null)
             scoreText.text = $"Height: {score}";
     }
-
     private void UpdateBestUI(int best)
     {
         if (bestText != null)
