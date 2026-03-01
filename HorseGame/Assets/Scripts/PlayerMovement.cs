@@ -14,6 +14,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isGrounded;
     private bool jumpHeldLastFrame;
+    private int jumpsUsed;
+    public int maxJumps = 2;
     public AudioSource audioSource;
     public AudioClip jumpClip;
     public AudioClip boostClip;
@@ -35,12 +37,16 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = controls.Player.Move.ReadValue<Vector2>();
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        if (isGrounded) jumpsUsed = 0;
         bool jumpHeld = moveInput.y > 0.5f;
         bool jumpPressedThisFrame = jumpHeld && !jumpHeldLastFrame;
         jumpHeldLastFrame = jumpHeld;
 
-        if (jumpPressedThisFrame && isGrounded)
+        if (jumpPressedThisFrame && jumpsUsed < maxJumps)
+        {
             Jump();
+            jumpsUsed++;
+        }
 
         float x = moveInput.x;
 
