@@ -8,6 +8,12 @@ public class BonusPoints : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
+        PlayerMovement player = other.GetComponent<PlayerMovement>();
+        if (player != null)
+        {
+            player.PlayBonusSound();
+        }
+
         HeightScore score = FindFirstObjectByType<HeightScore>();
         if (score != null)
         {

@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip jumpClip;
     public AudioClip boostClip;
+    public AudioClip bonusPoints;
 
     [SerializeField] private Animator animator;
 
@@ -67,6 +68,11 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, boostVelocity);
         if (audioSource && boostClip)
             audioSource.PlayOneShot(boostClip);
+    }
+    public void PlayBonusSound()
+    {
+        if (audioSource && bonusPoints)
+            audioSource.PlayOneShot(bonusPoints);
     }
     void OnDrawGizmosSelected()
     {
