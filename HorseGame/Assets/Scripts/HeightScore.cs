@@ -45,6 +45,22 @@ public class HeightScore : MonoBehaviour
         }
     }
 
+    public void AddBonus(int amount)
+    {
+        int currentScore = Mathf.Max(0, Mathf.FloorToInt((maxY - startY) * unitsToPoints));
+        int newScore = currentScore + amount;
+
+        UpdateUI(newScore);
+
+        if (newScore > bestScore)
+        {
+            bestScore = newScore;
+            PlayerPrefs.SetInt("BestScore", bestScore);
+            UpdateBestUI(bestScore);
+        }
+    }
+
+
     private void UpdateUI(int score)
     {
         if (scoreText != null)

@@ -42,8 +42,12 @@ public class PlatformSpawner : MonoBehaviour
 
     [Header("Powerups")]
     public GameObject jumpBoostPrefab;
-    [Range(0f, 1f)] public float boostSpawnChance = 0.15f;
-    public Vector2 boostLocalOffset = new Vector2(0f, 0.6f);
+    [Range(0f, 1f)] public float jumpBoostSpawnChance = 0.15f;
+    public Vector2 jumpBoostLocalOffset = new Vector2(0f, 0.6f);
+
+    public GameObject scoreBoostPrefab;
+    [Range(0f, 1f)] public float scoreBoostSpawnChance = 0.15f;
+    public Vector2 scoreBoostLocalOffset = new Vector2(0f, 0.6f);
 
     private float startY;
     private float nextSpawnY;
@@ -171,10 +175,16 @@ public class PlatformSpawner : MonoBehaviour
         GameObject prefab = spawnMoving ? movingPlatformPrefab : staticPlatformPrefab;
         GameObject platform = Instantiate(prefab, new Vector3(pos.x, pos.y, 0f), Quaternion.identity, platformsParent);
 
-        if (!spawnMoving && jumpBoostPrefab != null && Random.value < boostSpawnChance)
+        if (!spawnMoving && jumpBoostPrefab != null && Random.value < jumpBoostSpawnChance)
         {
-            Vector3 boostPos = platform.transform.position + (Vector3)boostLocalOffset;
+            Vector3 boostPos = platform.transform.position + (Vector3)jumpBoostLocalOffset;
             Instantiate(jumpBoostPrefab, boostPos, Quaternion.identity, platform.transform);
+        }
+
+        if (spawnMoving && scoreBoostPrefab != null && Random.value < scoreBoostSpawnChance)
+        {
+            Vector3 scorePos = platform.transform.position + (Vector3)scoreBoostLocalOffset;
+            Instantiate(scoreBoostPrefab, scorePos, Quaternion.identity, platform.transform);
         }
 
         if (spawnMoving)
